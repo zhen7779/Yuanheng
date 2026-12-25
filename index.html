@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>元亨人文禪院｜思念，有歸處。</title>
+  <meta name="description" content="元亨人文禪院｜讓先人安住，讓思念有歸處。宜蘭頭城・竹安鎮安宮旁。" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Serif TC, Noto Sans TC, Ma Shan Zheng, Zhi Mang Xing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@300;400;500&family=Zhi+Mang+Xing&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper-bg: #F6F2EA;
+      --paper-warm: #EDE6D8;
+      --ink-dark: #2A2825;
+      --ink-muted: #6C665E;
+      --gold-pale: #C9B189;
+      --vermilion: #9E2A2B;
+      --gallery-bg: #141413;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--gallery-bg);
+      color: var(--ink-dark);
+      font-family: 'Noto Serif TC', serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-serif-tc { font-family: 'Noto Serif TC', serif; }
+    .font-sans-tc  { font-family: 'Noto Sans TC', sans-serif; }
+    .font-calligraphy { font-family: 'Ma Shan Zheng', 'Zhi Mang Xing', serif; }
+
+    /* Desktop Gallery Stage vs Mobile Full-Bleed */
+    #gallery-stage {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #22211F 0%, #141413 78%);
+    }
+
+    #cinema-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--paper-bg) 0%, var(--paper-warm) 100%);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      #cinema-viewport {
+        height: 94vh;
+        max-height: 920px;
+        max-width: 450px;
+        width: auto;
+        aspect-ratio: 9 / 16;
+        border-radius: 18px;
+        box-shadow:
+          0 32px 96px rgba(0, 0, 0, 0.72),
+          0 0 0 1px rgba(246, 242, 234, 0.09);
+      }
+    }
+
+    /* Subtle Xuan Rice Paper Grain Overlay */
+    .xuan-paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.26;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+
+    /* Warm Light-Leak Transition Veil */
+    #light-leak-veil {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 28;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(252, 245, 230, 0.92) 0%, rgba(246, 242, 234, 0.85) 65%, rgba(237, 230, 216, 0.95) 100%);
+      transition: opacity 0.85s ease-in-out;
+    }
+
+    /* Original Calligraphy Multiply Blend */
+    .logo-multiply {
+      mix-blend-mode: multiply;
+      filter: contrast(1.1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Real Photo Watercolor Edge Masks & Film Grading */
+    .photo-watercolor-right {
+      -webkit-mask-image: radial-gradient(ellipse 88% 82% at 70% 44%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.55) 74%, rgba(0,0,0,0) 98%);
+      mask-image: radial-gradient(ellipse 88% 82% at 70% 44%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.55) 74%, rgba(0,0,0,0) 98%);
+      filter: sepia(0.08) saturate(0.92) contrast(1.03) brightness(1.02);
+    }
+
+    .photo-watercolor-left {
+      -webkit-mask-image: radial-gradient(ellipse 88% 82% at 30% 45%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.55) 74%, rgba(0,0,0,0) 98%);
+      mask-image: radial-gradient(ellipse 88% 82% at 30% 45%, rgba(0,0,0,1) 46%, rgba(0,0,0,0.55) 74%, rgba(0,0,0,0) 98%);
+      filter: sepia(0.08) saturate(0.92) contrast(1.03) brightness(1.02);
+    }
+
+    .photo-watercolor-top {
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.98) 54%, rgba(0,0,0,0.65) 78%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.98) 54%, rgba(0,0,0,0.65) 78%, rgba(0,0,0,0) 100%);
+      filter: sepia(0.06) saturate(0.94) contrast(1.02);
+    }
+
+    /* Strict Sanctuary Crop: Exclude right neighbor door & left utility pole */
+    .sanctuary-crop {
+      object-fit: cover;
+      object-position: 43% 46%;
+    }
+
+    /* Subtle Ken Burns Drift for Real Photos */
+    @keyframes subtleDrift {
+      0% { transform: scale(1.14) translate3d(0, 0, 0); }
+      100% { transform: scale(1.20) translate3d(-1.5%, -1%, 0); }
+    }
+
+    .ken-burns-active {
+      animation: subtleDrift 12s ease-out forwards;
+    }
+
+    /* Film Act Layers (Blur-to-Sharp Focus Dissolve) */
+    .film-act {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      filter: blur(5px);
+      pointer-events: none;
+      transition: opacity 1.5s cubic-bezier(0.35, 0, 0.25, 1), filter 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, filter;
+    }
+
+    .film-act.active {
+      opacity: 1;
+      filter: blur(0px);
+      pointer-events: auto;
+    }
+
+    /* Breathing Ring on Opening Gate */
+    @keyframes breatheRing {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.045); opacity: 1; }
+    }
+    .animate-breathe-ring {
+      animation: breatheRing 4s ease-in-out infinite;
+    }
+
+    /* Gold Brush Arc Draw Animation */
+    .gold-arc-path {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+    }
+    .film-act.active .gold-arc-path {
+      animation: drawArc 2.3s cubic-bezier(0.25, 0.8, 0.25, 1) 0.4s forwards;
+    }
+    @keyframes drawArc {
+      from { stroke-dashoffset: 400; opacity: 0.2; }
+      to { stroke-dashoffset: 0; opacity: 0.88; }
+    }
+
+    /* Staggered Subtitle Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.3s ease, transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .film-act.active .reveal.d1 { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+    .film-act.active .reveal.d2 { opacity: 1; transform: translateY(0); transition-delay: 1.0s; }
+    .film-act.active .reveal.d3 { opacity: 1; transform: translateY(0); transition-delay: 1.65s; }
+
+    /* Act 3 Textless Ocean Contemplation Fade */
+    .contemplation-hide {
+      opacity: 0 !important;
+      transition: opacity 1.5s ease !important;
+    }
+
+    /* Vermilion Seal Stamp */
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 26px;
+      border: 1px solid rgba(158, 42, 43, 0.72);
+      border-radius: 3px;
+      color: var(--vermilion);
+      font-size: 9px;
+      line-height: 1.05;
+      writing-mode: vertical-rl;
+      opacity: 0.82;
+      letter-spacing: 0.05em;
+    }
+
+    /* Editorial Journal Scroll View */
+    #journal-view {
+      position: absolute;
+      inset: 0;
+      z-index: 32;
+      background: linear-gradient(180deg, #F7F3EB 0%, #EFE9DC 50%, #F6F2EA 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s ease;
+    }
+
+    #journal-view.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #journal-view::-webkit-scrollbar { width: 3px; }
+    #journal-view::-webkit-scrollbar-thumb { background: rgba(201, 177, 137, 0.55); border-radius: 99px; }
+
+    .scroll-fade {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-fade.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide-Up Asset Drawer */
+    #asset-sheet {
+      transform: translateY(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #asset-modal.open #asset-sheet {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="gallery-stage">
+    <main id="cinema-viewport" role="main" aria-label="元亨人文禪院｜思念，有歸處。">
+      <!-- Xuan Paper Grain Overlay -->
+      <div class="xuan-paper-grain" aria-hidden="true"></div>
+
+      <!-- =========================================================
+           1. OPENING GATE (Minimalist Xuan Paper Cover)
+           ========================================================= -->
+      <section id="opening-gate" class="absolute inset-0 z-40 flex flex-col items-center justify-between px-8 py-14 transition-opacity duration-1000" style="background: radial-gradient(circle at 50% 38%, #FAF7F0 0%, #EFE8DA 100%);">
+        <!-- Soft Top Header -->
+        <div class="text-center mt-4">
+          <p class="font-serif-tc text-[11px] tracking-[0.44em] text-[#6C665E]">元亨人文禪院</p>
+          <div class="w-6 h-[1px] bg-[#C9B189]/65 mx-auto mt-3"></div>
+        </div>
+
+        <!-- Center Title & Breathing Golden Ring Button -->
+        <div class="flex flex-col items-center text-center my-auto">
+          <h1 class="font-serif-tc text-[26px] font-light tracking-[0.26em] text-[#2A2825] pl-[0.26em]">
+            思念，有歸處。
+          </h1>
+          <p class="font-sans-tc text-[11.5px] tracking-[0.22em] text-[#6C665E] mt-3.5 font-light">
+            四十秒・靜心欣賞
+          </p>
+
+          <button id="btn-start-film" type="button" class="group relative mt-11 w-32 h-32 flex items-center justify-center rounded-full focus:outline-none cursor-pointer" aria-label="開始欣賞四十秒影像">
+            <svg viewBox="0 0 128 128" class="absolute inset-0 w-full h-full animate-breathe-ring" fill="none">
+              <circle cx="64" cy="64" r="56" stroke="#C9B189" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+              <path d="M64 10 C96 11, 118 35, 116 67 C114 97, 89 118, 59 116 C30 114, 10 90, 12 60 C14 33, 35 13, 60 11" stroke="#C9B189" stroke-width="1.8" stroke-linecap="round" opacity="0.88" />
+            </svg>
+            <span class="relative z-10 font-serif-tc text-[15px] tracking-[0.28em] text-[#2A2825] pl-[0.28em] group-hover:text-[#9E2A2B] transition-colors">
+              開始欣賞
+            </span>
+          </button>
+
+          <p class="font-sans-tc text-[10px] tracking-[0.18em] text-[#8E877D] mt-5">
+            輕觸開啟原創聲景與水彩光影
+          </p>
+        </div>
+
+        <!-- Direct Journal Shortcut -->
+        <div class="mb-1">
+          <button id="btn-gate-journal" type="button" class="font-serif-tc text-[12px] tracking-[0.22em] text-[#6C665E] hover:text-[#2A2825] border-b border-[#C9B189]/55 pb-1 transition-colors cursor-pointer">
+            直接閱讀人文誌
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. 40-SECOND CINEMA STAGE (Dual-Layer Engine)
+           ========================================================= -->
+      <section id="cinema-stage" class="absolute inset-0 z-10 overflow-hidden" aria-label="四十秒品牌動態畫卷">
+        <!-- Layer A: Base Procedural Watercolor Art Canvas (Always alive, zero empty boxes) -->
+        <canvas id="watercolor-base-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+
+        <!-- Layer B: Real Photo Integration Layers (Shown automatically when real assets load) -->
+        <!-- Act 0 (0-4s): Prologue (Handled purely by procedural bamboo & morning light on canvas) -->
+        <div id="act-0" class="film-act z-10"></div>
+
+        <!-- Act 1 (4-15s): 放心 -->
+        <div id="act-1" class="film-act z-10">
+          <!-- Optional Real Photo Layer -->
+          <div id="real-wrap-act1" class="hidden absolute top-0 right-0 w-[96%] h-[64%] overflow-hidden">
+            <img id="real-img-act1" alt="元亨人文禪院外觀" class="w-full h-full sanctuary-crop photo-watercolor-right" />
+            <div class="absolute inset-y-0 right-0 w-[16%] bg-gradient-to-l from-[#F6F2EA] via-[#F6F2EA]/85 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#F6F2EA] via-[#F6F2EA]/65 to-transparent"></div>
+          </div>
+
+          <!-- Asymmetric Lower-Left Calligraphy & Subtitle -->
+          <div class="absolute bottom-[13%] left-[9%] right-[10%] z-20 flex flex-col items-start">
+            <div class="relative flex items-center">
+              <svg class="absolute -left-5 -top-5 w-36 h-36 pointer-events-none" viewBox="0 0 140 140" fill="none">
+                <path class="gold-arc-path" d="M72 14 C108 16, 128 44, 124 76 C120 108, 92 128, 60 124 C28 120, 12 92, 16 60 C20 32, 44 16, 68 15" stroke="#C9B189" stroke-width="2.1" stroke-linecap="round" />
+              </svg>
+              <h2 class="reveal d1 font-calligraphy text-[64px] leading-none text-[#2A2825] tracking-[0.06em] relative z-10">
+                放心
+              </h2>
+              <span class="reveal d2 seal-stamp ml-3 mt-5">放心</span>
+            </div>
+            <div class="reveal d2 flex items-center gap-3 mt-6">
+              <span class="w-[1px] h-4 bg-[#C9B189]"></span>
+              <p class="font-serif-tc text-[15.5px] tracking-[0.18em] text-[#2A2825] font-normal">
+                讓先人安住，讓思念有歸處。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 2 (15-25s): 安心 -->
+        <div id="act-2" class="film-act z-10">
+          <!-- Optional Real Photo Layer -->
+          <div id="real-wrap-act2" class="hidden absolute top-0 left-0 w-[96%] h-[62%] overflow-hidden">
+            <img id="real-img-act2" alt="宜蘭頭城竹安鎮安宮" class="w-full h-full object-cover object-[50%_38%] photo-watercolor-left" />
+            <div class="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#F6F2EA] via-[#F6F2EA]/70 to-transparent"></div>
+          </div>
+
+          <!-- Asymmetric Lower-Right Calligraphy & Subtitle -->
+          <div class="absolute bottom-[13%] right-[9%] left-[10%] z-20 flex flex-col items-end text-right">
+            <div class="relative flex items-center justify-end">
+              <svg class="absolute -right-5 -top-5 w-36 h-36 pointer-events-none" viewBox="0 0 140 140" fill="none">
+                <path class="gold-arc-path" d="M68 14 C32 16, 12 44, 16 76 C20 108, 48 128, 80 124 C112 120, 128 92, 124 60 C120 32, 96 16, 72 15" stroke="#C9B189" stroke-width="2.1" stroke-linecap="round" />
+              </svg>
+              <span class="reveal d2 seal-stamp mr-3 mt-5">安心</span>
+              <h2 class="reveal d1 font-calligraphy text-[64px] leading-none text-[#2A2825] tracking-[0.06em] relative z-10">
+                安心
+              </h2>
+            </div>
+            <div class="reveal d2 flex items-center justify-end gap-3 mt-6">
+              <p class="font-serif-tc text-[15.5px] tracking-[0.18em] text-[#2A2825] font-normal">
+                慎終追遠，敬念如初。
+              </p>
+              <span class="w-[1px] h-4 bg-[#C9B189]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 3 (25-35s): 靜心 -->
+        <div id="act-3" class="film-act z-10">
+          <!-- Optional Real Photo Layer -->
+          <div id="real-wrap-act3" class="hidden absolute inset-0 overflow-hidden">
+            <img id="real-img-act3" alt="龜山島與太平洋" class="w-full h-full object-cover object-[50%_54%] photo-watercolor-top" />
+            <div class="absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-[#F6F2EA]/85 via-[#F6F2EA]/35 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-[#F6F2EA]/90 via-[#F6F2EA]/40 to-transparent"></div>
+          </div>
+
+          <!-- Upper-Left Calligraphy & Subtitle (Fades at 32.5s for 2.5s pure ocean contemplation) -->
+          <div id="act-3-text" class="absolute top-[14%] left-[9%] right-[10%] z-20 flex flex-col items-start transition-opacity duration-1000">
+            <div class="relative flex items-center">
+              <svg class="absolute -left-5 -top-5 w-36 h-36 pointer-events-none" viewBox="0 0 140 140" fill="none">
+                <path class="gold-arc-path" d="M72 14 C108 16, 128 44, 124 76 C120 108, 92 128, 60 124 C28 120, 12 92, 16 60 C20 32, 44 16, 68 15" stroke="#C9B189" stroke-width="2.1" stroke-linecap="round" />
+              </svg>
+              <h2 class="reveal d1 font-calligraphy text-[64px] leading-none text-[#2A2825] tracking-[0.06em] relative z-10">
+                靜心
+              </h2>
+              <span class="reveal d2 seal-stamp ml-3 mt-5">靜心</span>
+            </div>
+            <div class="reveal d2 flex items-center gap-3 mt-5">
+              <span class="w-[1px] h-4 bg-[#C9B189]"></span>
+              <p class="font-serif-tc text-[15.5px] tracking-[0.2em] text-[#2A2825] font-normal">
+                海闊，心亦寬。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 4 (35-40s): 品牌落款 -->
+        <div id="act-4" class="film-act z-10 flex flex-col items-center justify-center px-8">
+          <div class="relative z-20 flex flex-col items-center text-center -mt-10">
+            <!-- Faithful 「元亨」 Calligraphy (Real Image if loaded, else High-Art SVG faithful to left-low 元, right-high 亨 + vermilion seal) -->
+            <div class="reveal d1 w-56 flex items-center justify-center">
+              <img id="real-img-logo" alt="元亨 原始書法與朱紅印章" class="hidden w-full h-auto logo-multiply" />
+              <div id="svg-logo-fallback" class="w-56">
+                <!-- Faithful SVG representation of left-low 「元」, right-high 「亨」, and bottom-right oval vermilion seal -->
+                <svg viewBox="0 0 320 185" class="w-full h-auto" fill="none" aria-label="元亨書法落款">
+                  <!-- Left-low 「元」 -->
+                  <text x="86" y="138" text-anchor="middle" fill="#1F1D1A" font-family="'Ma Shan Zheng', serif" font-size="108" style="letter-spacing:0">元</text>
+                  <!-- Right-high 「亨」 -->
+                  <text x="218" y="108" text-anchor="middle" fill="#1F1D1A" font-family="'Ma Shan Zheng', serif" font-size="112" style="letter-spacing:0">亨</text>
+                  <!-- Vertical Red Oval Seal at bottom-right of 「亨」 -->
+                  <rect x="262" y="114" width="22" height="44" rx="10" stroke="#9E2A2B" stroke-width="2.2" fill="rgba(158,42,43,0.06)" />
+                  <text x="273" y="133" text-anchor="middle" fill="#9E2A2B" font-family="'Noto Serif TC', serif" font-size="11.5" font-weight="500">元</text>
+                  <text x="273" y="149" text-anchor="middle" fill="#9E2A2B" font-family="'Noto Serif TC', serif" font-size="11.5" font-weight="500">亨</text>
+                </svg>
+              </div>
+            </div>
+
+            <p class="reveal d2 font-serif-tc text-[19px] tracking-[0.58em] text-[#2A2825] pl-[0.58em] mt-2 font-normal">
+              人 文 禪 院
+            </p>
+            <div class="reveal d2 w-12 h-[1px] bg-[#C9B189]/80 my-5"></div>
+            <p class="reveal d3 font-serif-tc text-[14px] tracking-[0.32em] text-[#4A4640] pl-[0.32em]">
+              祖先牌位安奉
+            </p>
+            <p class="reveal d3 font-sans-tc text-[12px] tracking-[0.2em] text-[#7A746B] mt-2.5 font-light">
+              宜蘭頭城・竹安鎮安宮旁
+            </p>
+          </div>
+
+          <!-- Post-Film Actions (Fade in cleanly at 40s) -->
+          <div id="end-actions" class="absolute bottom-14 inset-x-0 z-20 flex flex-col items-center gap-3.5 opacity-0 pointer-events-none transition-opacity duration-1000">
+            <button id="btn-end-journal" type="button" class="px-7 py-2.5 rounded-full border border-[#C9B189] bg-[#FAF7F1]/85 backdrop-blur-sm font-serif-tc text-[13px] tracking-[0.24em] text-[#2A2825] hover:bg-[#C9B189]/15 transition cursor-pointer">
+              閱讀完整人文誌
+            </button>
+            <button id="btn-end-replay" type="button" class="font-sans-tc text-[12px] tracking-[0.24em] text-[#7A746B] hover:text-[#2A2825] transition cursor-pointer py-1">
+              重播
+            </button>
+          </div>
+        </div>
+
+        <!-- Layer C: Live Atmospheric Foreground Overlay Canvas (Sunlight shafts, leaf shadows, gliding birds, swaying reeds & sea shimmer — works over BOTH procedural & real photos!) -->
+        <canvas id="atmosphere-fg-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-25"></canvas>
+
+        <!-- Warm Light-Leak Dissolve Veil -->
+        <div id="light-leak-veil" aria-hidden="true"></div>
+
+        <!-- Discreet Top Controls Bar -->
+        <header id="top-hud" class="absolute top-0 inset-x-0 z-30 flex items-center justify-between px-4 pt-3.5 pb-6 bg-gradient-to-b from-[#F6F2EA]/75 via-[#F6F2EA]/25 to-transparent opacity-0 pointer-events-none transition-opacity duration-700">
+          <div class="flex items-center gap-2">
+            <button id="btn-play-pause" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#5A554D] hover:text-[#2A2825] bg-[#F6F2EA]/70 backdrop-blur-sm border border-[#C9B189]/40 transition cursor-pointer" aria-label="暫停或播放">
+              <svg id="icon-pause" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <svg id="icon-play" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button id="btn-mute" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#5A554D] hover:text-[#2A2825] bg-[#F6F2EA]/70 backdrop-blur-sm border border-[#C9B189]/40 transition cursor-pointer" aria-label="靜音或開啟聲音">
+              <svg id="icon-vol-on" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <svg id="icon-vol-off" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button id="btn-hud-replay" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-[#5A554D] hover:text-[#2A2825] bg-[#F6F2EA]/70 backdrop-blur-sm border border-[#C9B189]/40 transition cursor-pointer" aria-label="重播">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 pr-9">
+            <button id="btn-hud-journal" type="button" class="px-3.5 py-1.5 rounded-full bg-[#F6F2EA]/75 backdrop-blur-sm border border-[#C9B189]/45 font-serif-tc text-[11px] tracking-[0.18em] text-[#2A2825] hover:text-[#9E2A2B] transition cursor-pointer">
+              閱讀人文誌
+            </button>
+          </div>
+        </header>
+
+        <!-- Ultra-thin 1.5px Pale Gold Progress Bar at Very Bottom -->
+        <div id="bottom-progress-wrap" class="absolute bottom-0 inset-x-0 z-30 h-[2px] bg-[#C9B189]/20 opacity-0 transition-opacity duration-500">
+          <div id="progress-bar" class="h-full bg-[#C9B189] w-0"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. COMPLETE HUMANISTIC JOURNAL (完整人文誌)
+           ========================================================= -->
+      <article id="journal-view" aria-label="元亨人文禪院完整人文誌">
+        <header class="sticky top-0 z-20 flex items-center justify-between px-6 py-3.5 bg-[#F6F2EA]/90 backdrop-blur-md border-b border-[#C9B189]/25">
+          <span class="font-serif-tc text-[12px] tracking-[0.28em] text-[#4A4640]">元亨人文禪院</span>
+          <button id="btn-journal-to-film" type="button" class="font-serif-tc text-[11px] tracking-[0.2em] text-[#6C665E] hover:text-[#2A2825] border border-[#C9B189]/65 rounded-full px-3.5 py-1 transition cursor-pointer mr-8">
+            重看 40 秒影像
+          </button>
+        </header>
+
+        <!-- Journal Title & Calligraphy -->
+        <div class="px-8 pt-12 pb-8 text-center scroll-fade">
+          <div class="w-44 mx-auto flex justify-center">
+            <img id="journal-img-logo" alt="元亨 原始書法與朱紅印章" class="hidden w-full h-auto logo-multiply" />
+            <svg id="journal-svg-logo" viewBox="0 0 320 185" class="w-44 h-auto" fill="none">
+              <text x="86" y="138" text-anchor="middle" fill="#1F1D1A" font-family="'Ma Shan Zheng', serif" font-size="108">元</text>
+              <text x="218" y="108" text-anchor="middle" fill="#1F1D1A" font-family="'Ma Shan Zheng', serif" font-size="112">亨</text>
+              <rect x="262" y="114" width="22" height="44" rx="10" stroke="#9E2A2B" stroke-width="2.2" fill="rgba(158,42,43,0.06)" />
+              <text x="273" y="133" text-anchor="middle" fill="#9E2A2B" font-family="'Noto Serif TC', serif" font-size="11.5" font-weight="500">元</text>
+              <text x="273" y="149" text-anchor="middle" fill="#9E2A2B" font-family="'Noto Serif TC', serif" font-size="11.5" font-weight="500">亨</text>
+            </svg>
+          </div>
+          <p class="font-serif-tc text-[16px] tracking-[0.52em] text-[#2A2825] pl-[0.52em] mt-2">人 文 禪 院</p>
+          <div class="w-8 h-[1px] bg-[#C9B189]/75 mx-auto my-5"></div>
+          <h1 class="font-serif-tc text-[20px] tracking-[0.28em] text-[#2A2825] pl-[0.28em] font-normal">
+            思念，有歸處。
+          </h1>
+        </div>
+
+        <!-- 品牌創立理念 -->
+        <section class="px-8 py-7 scroll-fade">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-5 h-[1px] bg-[#C9B189]"></span>
+            <h2 class="font-serif-tc text-[13px] tracking-[0.32em] text-[#7A746B]">品牌創立理念</h2>
+          </div>
+
+          <div class="font-serif-tc text-[14.5px] leading-[2.15] tracking-[0.06em] text-[#35322E] space-y-5 font-light">
+            <p class="text-[#2A2825] font-normal">讓思念有歸處，讓親情得以延續。</p>
+            <p>安奉祖先牌位，不僅是傳統禮俗，更是孝道的延續，也是對家族情感與生命記憶的一份珍惜。</p>
+            <p>我們希望，為先人提供一處清靜、莊嚴的安奉空間，也為在世的家人，留下一個能夠安心思念、相聚與沉澱的地方。</p>
+            <p>在宜蘭的海天山色之間，與信仰為鄰，與自然相伴。每一次前來，不只是慎終追遠，也可以是一場家人的相聚。一起走走、看看海，分享生活，延續彼此的情感。</p>
+            <p>讓追思融入生活，讓孝道自然傳承。</p>
+            <p class="text-[#2A2825] tracking-[0.22em] pt-1 font-normal">放心、安心、靜心。</p>
+          </div>
+        </section>
+
+        <!-- Pale Gold Brush Divider -->
+        <div class="px-8 my-2 opacity-55">
+          <svg class="w-full h-4" viewBox="0 0 320 16" fill="none" preserveAspectRatio="none">
+            <path d="M4 10 Q95 2 165 8 T316 7" stroke="#C9B189" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- 第一幕｜放心 -->
+        <section class="relative py-9 scroll-fade">
+          <div class="ml-auto w-[86%] h-60 overflow-hidden relative">
+            <canvas id="journal-canvas-1" class="w-full h-full block"></canvas>
+            <img id="journal-img-1" alt="元亨人文禪院外觀" class="hidden absolute inset-0 w-full h-full sanctuary-crop photo-watercolor-right" />
+            <div class="absolute inset-y-0 right-0 w-[14%] bg-gradient-to-l from-[#F3EEE4] via-[#F3EEE4]/85 to-transparent"></div>
+          </div>
+
+          <div class="px-8 -mt-5 relative z-10">
+            <div class="relative inline-flex items-center">
+              <svg class="absolute -left-4 -top-4 w-24 h-24 opacity-70 pointer-events-none" viewBox="0 0 120 120" fill="none">
+                <path d="M62 12 C94 14, 110 38, 106 66 C102 94, 78 110, 50 106 C22 102, 10 78, 14 50" stroke="#C9B189" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span class="font-calligraphy text-[48px] leading-none text-[#2A2825] relative z-10">放心</span>
+              <span class="seal-stamp ml-2.5 mt-3">放心</span>
+            </div>
+            <div class="flex items-center gap-2.5 mt-4 mb-4">
+              <span class="w-[1px] h-3.5 bg-[#C9B189]"></span>
+              <h3 class="font-serif-tc text-[15px] tracking-[0.16em] text-[#2A2825] font-medium">
+                讓先人安住，讓思念有歸處。
+              </h3>
+            </div>
+            <p class="font-sans-tc text-[13.5px] leading-[2.1] tracking-[0.06em] text-[#4A4640] font-light">
+              安奉祖先牌位，<br />
+              不僅是傳統禮俗，更是孝道的延續。<br />
+              我們希望為先人留一處清靜莊嚴之所，<br />
+              也讓在世的家人，心有所安。
+            </p>
+          </div>
+        </section>
+
+        <!-- 第二幕｜安心 -->
+        <section class="relative py-9 scroll-fade">
+          <div class="mr-auto w-[86%] h-60 overflow-hidden relative">
+            <canvas id="journal-canvas-2" class="w-full h-full block"></canvas>
+            <img id="journal-img-2" alt="宜蘭頭城竹安鎮安宮" class="hidden absolute inset-0 w-full h-full object-cover object-[50%_38%] photo-watercolor-left" />
+          </div>
+
+          <div class="px-8 -mt-5 relative z-10 text-right flex flex-col items-end">
+            <div class="relative inline-flex items-center justify-end">
+              <svg class="absolute -right-4 -top-4 w-24 h-24 opacity-70 pointer-events-none" viewBox="0 0 120 120" fill="none">
+                <path d="M58 12 C26 14, 10 38, 14 66 C18 94, 42 110, 70 106 C98 102, 110 78, 106 50" stroke="#C9B189" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span class="seal-stamp mr-2.5 mt-3">安心</span>
+              <span class="font-calligraphy text-[48px] leading-none text-[#2A2825] relative z-10">安心</span>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 mt-4 mb-4">
+              <h3 class="font-serif-tc text-[15px] tracking-[0.16em] text-[#2A2825] font-medium">
+                慎終追遠，敬念如初。
+              </h3>
+              <span class="w-[1px] h-3.5 bg-[#C9B189]"></span>
+            </div>
+            <p class="font-sans-tc text-[13.5px] leading-[2.1] tracking-[0.06em] text-[#4A4640] font-light">
+              依循佛教儀軌，秉持敬念之心。<br />
+              與信仰為鄰，與傳統相伴，<br />
+              讓世代相傳的孝道，<br />
+              成為家族永續的情感連結。
+            </p>
+          </div>
+        </section>
+
+        <!-- 第三幕｜靜心 -->
+        <section class="relative py-9 scroll-fade">
+          <div class="ml-auto w-[88%] h-60 overflow-hidden relative">
+            <canvas id="journal-canvas-3" class="w-full h-full block"></canvas>
+            <img id="journal-img-3" alt="龜山島與太平洋" class="hidden absolute inset-0 w-full h-full object-cover object-[50%_54%] photo-watercolor-right" />
+          </div>
+
+          <div class="px-8 -mt-5 relative z-10">
+            <div class="relative inline-flex items-center">
+              <svg class="absolute -left-4 -top-4 w-24 h-24 opacity-70 pointer-events-none" viewBox="0 0 120 120" fill="none">
+                <path d="M62 12 C94 14, 110 38, 106 66 C102 94, 78 110, 50 106 C22 102, 10 78, 14 50" stroke="#C9B189" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span class="font-calligraphy text-[48px] leading-none text-[#2A2825] relative z-10">靜心</span>
+              <span class="seal-stamp ml-2.5 mt-3">靜心</span>
+            </div>
+            <div class="flex items-center gap-2.5 mt-4 mb-4">
+              <span class="w-[1px] h-3.5 bg-[#C9B189]"></span>
+              <h3 class="font-serif-tc text-[15px] tracking-[0.16em] text-[#2A2825] font-medium">
+                海闊，心亦寬。
+              </h3>
+            </div>
+            <p class="font-sans-tc text-[13.5px] leading-[2.1] tracking-[0.06em] text-[#4A4640] font-light">
+              在山海相伴的日子裡，<br />
+              每一次前來，不只是追思，<br />
+              也可以是一場家人的相聚。<br />
+              一起走走、看看海，<br />
+              讓思念融入生活，讓親情得以延續。
+            </p>
+          </div>
+        </section>
+
+        <!-- 第四幕｜品牌落款 -->
+        <footer class="relative pt-14 pb-20 px-8 text-center scroll-fade overflow-hidden">
+          <svg class="absolute bottom-0 inset-x-0 w-full h-44 pointer-events-none opacity-45" viewBox="0 0 390 180" preserveAspectRatio="none" fill="none">
+            <path d="M0 130 Q90 85 180 120 T390 105 L390 180 L0 180 Z" fill="#C9C5BD" fill-opacity="0.45" />
+          </svg>
+
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-44 flex justify-center">
+              <img id="footer-img-logo" alt="元亨 原始書法與朱紅印章" class="hidden w-full h-auto logo-multiply" />
+              <svg id="footer-svg-logo" viewBox="0 0 320 185" class="w-44 h-auto" fill="none">
+                <text x="86" y="138" text-anchor="middle" fill="#1F1D1A" font-family="'Ma Shan Zheng', serif" font-size="108">元</text>
+                <text x="218" y="108" text-anchor="middle" fill="#1F1D1A" font-family="'Ma Shan Zheng', serif" font-size="112">亨</text>
+                <rect x="262" y="114" width="22" height="44" rx="10" stroke="#9E2A2B" stroke-width="2.2" fill="rgba(158,42,43,0.06)" />
+                <text x="273" y="133" text-anchor="middle" fill="#9E2A2B" font-family="'Noto Serif TC', serif" font-size="11.5" font-weight="500">元</text>
+                <text x="273" y="149" text-anchor="middle" fill="#9E2A2B" font-family="'Noto Serif TC', serif" font-size="11.5" font-weight="500">亨</text>
+              </svg>
+            </div>
+            <p class="font-serif-tc text-[17px] tracking-[0.56em] text-[#2A2825] pl-[0.56em] mt-2">人 文 禪 院</p>
+            <div class="w-10 h-[1px] bg-[#C9B189]/75 my-5"></div>
+            <p class="font-serif-tc text-[13.5px] tracking-[0.3em] text-[#4A4640] pl-[0.3em]">祖先牌位安奉</p>
+            <p class="font-sans-tc text-[12px] tracking-[0.2em] text-[#7A746B] mt-2 font-light">宜蘭頭城・竹安鎮安宮旁</p>
+
+            <button id="btn-footer-replay" type="button" class="mt-10 px-6 py-2 rounded-full border border-[#C9B189]/75 bg-[#FAF7F1]/80 font-serif-tc text-[12px] tracking-[0.22em] text-[#4A4640] hover:text-[#2A2825] hover:bg-[#C9B189]/15 transition cursor-pointer">
+              重看 40 秒影像
+            </button>
+          </div>
+        </footer>
+      </article>
+
+      <!-- =========================================================
+           4. DISCREET TOP-RIGHT ICON & SLIDE-UP ASSET PANEL
+           ========================================================= -->
+      <button id="btn-open-assets" type="button" title="替換實景與原字素材" aria-label="開啟替換實景與原字素材面板"
+        class="hidden absolute top-3.5 right-3.5 z-50 w-7 h-7 rounded-full flex items-center justify-center bg-[#F6F2EA]/65 hover:bg-[#F6F2EA]/95 text-[#7A746B] hover:text-[#2A2825] border border-[#C9B189]/45 backdrop-blur-sm transition cursor-pointer">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </button>
+
+      <div id="asset-modal" class="absolute inset-0 z-50 bg-[#141413]/45 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300 flex items-end">
+        <div id="asset-sheet" class="w-full max-h-[82%] bg-[#F6F2EA] text-[#2A2825] rounded-t-2xl p-6 overflow-y-auto shadow-2xl border-t border-[#C9B189]/50">
+          <div class="flex items-center justify-between pb-3 border-b border-[#C9B189]/35">
+            <h3 class="font-serif-tc text-[14px] tracking-[0.2em]">替換實景與原字素材</h3>
+            <button id="btn-close-assets" type="button" class="text-[#7A746B] hover:text-[#2A2825] text-xl leading-none px-1 cursor-pointer">&times;</button>
+          </div>
+          <p class="font-sans-tc text-[11px] text-[#7A746B] leading-relaxed mt-3 mb-4">
+            選取本機照片後，會自動套用宣紙柔化邊緣、暖調電影色調與動態光影／飛鳥／芒草疊層；原始「元亨」書法會自動去白底融入宣紙。
+          </p>
+
+          <div class="space-y-3.5 font-sans-tc text-[12px]">
+            <label class="block">
+              <span class="text-[#4A4640] block mb-1">原始「元亨」書法與朱紅印章（自動去白底）</span>
+              <input type="file" accept="image/*" id="upload-logo" class="w-full text-[11px] file:mr-2.5 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-[#E7DFD0] file:text-[#2A2825] cursor-pointer" />
+            </label>
+            <label class="block">
+              <span class="text-[#4A4640] block mb-1">第一幕｜禪院外觀實景</span>
+              <input type="file" accept="image/*" id="upload-act1" class="w-full text-[11px] file:mr-2.5 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-[#E7DFD0] file:text-[#2A2825] cursor-pointer" />
+            </label>
+            <label class="block">
+              <span class="text-[#4A4640] block mb-1">第二幕｜竹安鎮安宮實景</span>
+              <input type="file" accept="image/*" id="upload-act2" class="w-full text-[11px] file:mr-2.5 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-[#E7DFD0] file:text-[#2A2825] cursor-pointer" />
+            </label>
+            <label class="block">
+              <span class="text-[#4A4640] block mb-1">第三幕｜龜山島與太平洋實景</span>
+              <input type="file" accept="image/*" id="upload-act3" class="w-full text-[11px] file:mr-2.5 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-[#E7DFD0] file:text-[#2A2825] cursor-pointer" />
+            </label>
+            <div class="pt-3 border-t border-[#C9B189]/35">
+              <label class="block">
+                <span class="text-[#4A4640] block mb-1">自訂配樂（MP3 / WAV，選填）</span>
+                <input type="file" accept="audio/*" id="upload-audio" class="w-full text-[11px] file:mr-2.5 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-[#E7DFD0] file:text-[#2A2825] cursor-pointer" />
+              </label>
+              <p id="audio-status" class="text-[10px] text-[#7A746B] mt-1.5">
+                目前音軌：原創 40 秒 Web Audio 聲景（柔音鋼琴＋頌缽＋遠鐘＋海浪）
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <audio id="custom-audio-el" preload="auto"></audio>
+
+  <script>
+    /**
+     * =========================================================================
+     * 元亨人文禪院｜思念，有歸處。
+     * Dual-Layer Watercolor Film Engine + 40s Web Audio + Editorial Scroll
+     * =========================================================================
+     */
+
+    const DURATION = 40.0;
+    const ACTS = [
+      { id: 'act-0', start: 0,  end: 4  }, // Prologue: Bamboo & morning light
+      { id: 'act-1', start: 4,  end: 15 }, // Act 1: 放心 (Zen Courtyard)
+      { id: 'act-2', start: 15, end: 25 }, // Act 2: 安心 (Zhu'an Zhen'an Temple)
+      { id: 'act-3', start: 25, end: 35 }, // Act 3: 靜心 (Guishan Island & Pacific)
+      { id: 'act-4', start: 35, end: 41 }  // Act 4: 落款 (Yuan Heng Calligraphy)
+    ];
+
+    const realAssetsLoaded = { act1: false, act2: false, act3: false, logo: false };
+
+    // -------------------------------------------------------------------------
+    // 1. SEAMLESS REAL-ASSET AUTO-DETECTION & UPLOAD HANDLERS
+    // -------------------------------------------------------------------------
+    function setRealImage(key, url) {
+      if (key === 'logo') {
+        ['real-img-logo', 'journal-img-logo', 'footer-img-logo'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.src = url; el.classList.remove('hidden'); }
+        });
+        ['svg-logo-fallback', 'journal-svg-logo', 'footer-svg-logo'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+        realAssetsLoaded.logo = true;
+      } else if (key === 'act1') {
+        const img = document.getElementById('real-img-act1');
+        const wrap = document.getElementById('real-wrap-act1');
+        img.src = url;
+        wrap.classList.remove('hidden');
+        const jImg = document.getElementById('journal-img-1');
+        jImg.src = url; jImg.classList.remove('hidden');
+        realAssetsLoaded.act1 = true;
+      } else if (key === 'act2') {
+        const img = document.getElementById('real-img-act2');
+        const wrap = document.getElementById('real-wrap-act2');
+        img.src = url;
+        wrap.classList.remove('hidden');
+        const jImg = document.getElementById('journal-img-2');
+        jImg.src = url; jImg.classList.remove('hidden');
+        realAssetsLoaded.act2 = true;
+      } else if (key === 'act3') {
+        const img = document.getElementById('real-img-act3');
+        const wrap = document.getElementById('real-wrap-act3');
+        img.src = url;
+        wrap.classList.remove('hidden');
+        const jImg = document.getElementById('journal-img-3');
+        jImg.src = url; jImg.classList.remove('hidden');
+        realAssetsLoaded.act3 = true;
+      }
+    }
+
+    function tryAutoLoadLocalAssets() {
+      const candidates = [
+        { key: 'logo', url: 'assets/logo-calligraphy.jpg' },
+        { key: 'act1', url: 'assets/act1-sanctuary.jpg' },
+        { key: 'act2', url: 'assets/act2-temple.jpg' },
+        { key: 'act3', url: 'assets/act3-island.jpg' }
+      ];
+      candidates.forEach(c => {
+        const probe = new Image();
+        probe.onload = () => setRealImage(c.key, c.url);
+        probe.src = c.url;
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. PROCEDURAL JAPANESE WATERCOLOR & XUAN PAPER RENDERING ENGINE
+    // -------------------------------------------------------------------------
+    class WatercolorArtEngine {
+      constructor(baseCanvas, fgCanvas) {
+        this.baseCanvas = baseCanvas;
+        this.baseCtx = baseCanvas.getContext('2d');
+        this.fgCanvas = fgCanvas;
+        this.fgCtx = fgCanvas.getContext('2d');
+
+        this.motes = Array.from({ length: 30 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.8 + Math.random() * 1.9,
+          vx: (Math.random() - 0.3) * 0.00028,
+          vy: -0.00018 - Math.random() * 0.00025,
+          a: 0.22 + Math.random() * 0.45
+        }));
+
+        this.birds = [
+          { x: -0.05, y: 0.22, vx: 0.0012, phase: 0.0, s: 0.95 },
+          { x: -0.14, y: 0.27, vx: 0.00105, phase: 1.7, s: 0.78 },
+          { x: -0.22, y: 0.19, vx: 0.00112, phase: 3.2, s: 0.68 },
+          { x: -0.31, y: 0.25, vx: 0.00098, phase: 4.5, s: 0.60 }
+        ];
+
+        this.reeds = Array.from({ length: 14 }, (_, i) => ({
+          x: 0.05 + (i / 13) * 0.9,
+          h: 0.11 + (i % 4) * 0.035,
+          phase: i * 0.7,
+          lean: (i % 2 === 0 ? 1 : -1) * 0.02
+        }));
+
+        this.resize();
+      }
+
+      resize() {
+        const rect = this.baseCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.w = rect.width;
+        this.h = rect.height;
+
+        [this.baseCanvas, this.fgCanvas].forEach(c => {
+          c.width = this.w * dpr;
+          c.height = this.h * dpr;
+          c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+      }
+
+      resetBirds() {
+        this.birds[0].x = -0.05;
+        this.birds[1].x = -0.14;
+        this.birds[2].x = -0.22;
+        this.birds[3].x = -0.31;
+      }
+
+      // Draw warm Xuan paper base
+      drawPaperBase(ctx, w, h) {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#F7F3EB');
+        g.addColorStop(0.55, '#F3EDE2');
+        g.addColorStop(1, '#EBE3D5');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // PROLOGUE (0-4s): Swaying Bamboo Leaves & Morning Sunlight
+      drawPrologue(ctx, w, h, t) {
+        this.drawPaperBase(ctx, w, h);
+        // Soft morning sky wash at top-left
+        const glow = ctx.createRadialGradient(w * 0.2, h * 0.14, 10, w * 0.28, h * 0.25, w * 0.9);
+        glow.addColorStop(0, 'rgba(255, 241, 206, 0.75)');
+        glow.addColorStop(0.6, 'rgba(246, 242, 234, 0.2)');
+        glow.addColorStop(1, 'rgba(246, 242, 234, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Delicate swaying bamboo branches (upper left)
+        const sway = Math.sin(t * 1.1) * 8;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(110, 122, 92, 0.42)';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-10, h * 0.08);
+        ctx.quadraticCurveTo(w * 0.22, h * 0.14 + sway * 0.4, w * 0.48 + sway, h * 0.22 + sway * 0.5);
+        ctx.stroke();
+
+        // Bamboo leaves
+        const leaves = [
+          { x: 0.16, y: 0.12, ang: 0.45, len: 52 },
+          { x: 0.24, y: 0.14, ang: 0.85, len: 46 },
+          { x: 0.32, y: 0.16, ang: 0.25, len: 56 },
+          { x: 0.39, y: 0.19, ang: 0.68, len: 42 },
+          { x: 0.44, y: 0.21, ang: 1.05, len: 38 }
+        ];
+        leaves.forEach((lf, i) => {
+          const ls = Math.sin(t * 1.4 + i) * 0.06;
+          ctx.save();
+          ctx.translate(w * lf.x + sway * (i * 0.18), h * lf.y + sway * 0.1);
+          ctx.rotate(lf.ang + ls);
+          ctx.fillStyle = `rgba(116, 130, 96, ${0.32 + (i % 2) * 0.12})`;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(lf.len * 0.45, -7, lf.len, 0);
+          ctx.quadraticCurveTo(lf.len * 0.45, 7, 0, 0);
+          ctx.fill();
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+
+      // ACT 1 (4-15s): Modern 2.5-Story Zen Building (Charcoal vertical slats, white lower wall, glass blocks, single warm wood door)
+      drawAct1ZenBuilding(ctx, w, h, t) {
+        this.drawPaperBase(ctx, w, h);
+
+        // Soft watercolor blue sky wash in upper right
+        const sky = ctx.createRadialGradient(w * 0.68, h * 0.16, 15, w * 0.62, h * 0.24, w * 0.72);
+        sky.addColorStop(0, 'rgba(182, 210, 232, 0.62)');
+        sky.addColorStop(0.65, 'rgba(222, 233, 240, 0.32)');
+        sky.addColorStop(1, 'rgba(246, 242, 234, 0)');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h * 0.65);
+
+        // Building geometry (cleanly isolated, no neighboring clutter)
+        const bx = w * 0.24;
+        const by = h * 0.17;
+        const bw = w * 0.66;
+        const upperH = h * 0.21;
+        const lowerH = h * 0.17;
+
+        // Subtle side wall perspective (left)
+        ctx.fillStyle = '#E4DFD6';
+        ctx.beginPath();
+        ctx.moveTo(bx, by + 8);
+        ctx.lineTo(bx - w * 0.08, by + 24);
+        ctx.lineTo(bx - w * 0.08, by + upperH + lowerH - 6);
+        ctx.lineTo(bx, by + upperH + lowerH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Upper facade: Dark charcoal vertical slatted louver volume
+        ctx.fillStyle = '#383A3D';
+        ctx.fillRect(bx, by, bw, upperH);
+
+        // Vertical slats texture
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
+        ctx.lineWidth = 1.2;
+        for (let sx = bx + 5; sx < bx + bw - 2; sx += 6) {
+          ctx.beginPath();
+          ctx.moveTo(sx, by);
+          ctx.lineTo(sx, by + upperH);
+          ctx.stroke();
+        }
+        // Subtle top trim
+        ctx.fillStyle = '#2A2C2E';
+        ctx.fillRect(bx - 2, by + upperH - 4, bw + 4, 5);
+
+        // Lower facade: Pure white wall
+        ctx.fillStyle = '#F3EFE8';
+        ctx.fillRect(bx, by + upperH + 1, bw, lowerH);
+
+        // Row of glass blocks on upper-left of ground floor
+        ctx.fillStyle = 'rgba(165, 182, 190, 0.55)';
+        for (let i = 0; i < 8; i++) {
+          ctx.fillRect(bx + bw * 0.08 + i * (bw * 0.052), by + upperH + lowerH * 0.18, bw * 0.038, bw * 0.038);
+        }
+
+        // Single warm natural wood entrance door
+        const dw = bw * 0.22;
+        const dh = lowerH * 0.74;
+        const dx = bx + bw * 0.64;
+        const dy = by + upperH + lowerH - dh;
+        ctx.fillStyle = '#B97E49';
+        ctx.fillRect(dx, dy, dw, dh);
+        // Wood grain lines
+        ctx.strokeStyle = 'rgba(92, 54, 24, 0.22)';
+        ctx.lineWidth = 1;
+        for (let wx = dx + 5; wx < dx + dw - 3; wx += 6) {
+          ctx.beginPath();
+          ctx.moveTo(wx, dy);
+          ctx.lineTo(wx, dy + dh);
+          ctx.stroke();
+        }
+        // Dark slim doorframe & handle
+        ctx.strokeStyle = '#2B2A28';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(dx, dy, dw, dh);
+        ctx.fillStyle = '#2B2A28';
+        ctx.fillRect(dx + 5, dy + dh * 0.48, 2.5, 12);
+
+        // Soft paper feathering at bottom of building so it melts into Xuan paper
+        const fade = ctx.createLinearGradient(0, by + upperH + lowerH - 18, 0, by + upperH + lowerH + 30);
+        fade.addColorStop(0, 'rgba(246, 242, 234, 0)');
+        fade.addColorStop(0.65, 'rgba(246, 242, 234, 0.92)');
+        fade.addColorStop(1, 'rgba(246, 242, 234, 1)');
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, by + upperH + lowerH - 18, w, 55);
+      }
+
+      // ACT 2 (15-25s): Traditional Taiwanese Temple (竹安鎮安宮 - Swallowtail Roof Ridges, Vermilion & Gold, NOT Japanese shrine)
+      drawAct2TaiwaneseTemple(ctx, w, h, t) {
+        this.drawPaperBase(ctx, w, h);
+
+        // Soft watercolor sky behind temple
+        const sky = ctx.createRadialGradient(w * 0.34, h * 0.18, 12, w * 0.38, h * 0.26, w * 0.76);
+        sky.addColorStop(0, 'rgba(176, 209, 232, 0.65)');
+        sky.addColorStop(0.6, 'rgba(222, 234, 242, 0.35)');
+        sky.addColorStop(1, 'rgba(246, 242, 234, 0)');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h * 0.65);
+
+        const cx = w * 0.42;
+        const baseY = h * 0.49;
+
+        // Temple red pillars & warm hall interior
+        ctx.fillStyle = 'rgba(148, 46, 38, 0.78)';
+        ctx.fillRect(cx - w * 0.26, baseY - h * 0.11, w * 0.52, h * 0.11);
+        ctx.fillStyle = 'rgba(218, 178, 102, 0.45)';
+        ctx.fillRect(cx - w * 0.20, baseY - h * 0.08, w * 0.40, h * 0.08);
+
+        // Lower curved Taiwanese roof tier
+        ctx.fillStyle = '#B84A39';
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.34, baseY - h * 0.12);
+        ctx.quadraticCurveTo(cx, baseY - h * 0.18, cx + w * 0.34, baseY - h * 0.12);
+        ctx.lineTo(cx + w * 0.30, baseY - h * 0.08);
+        ctx.quadraticCurveTo(cx, baseY - h * 0.11, cx - w * 0.30, baseY - h * 0.08);
+        ctx.closePath();
+        ctx.fill();
+
+        // Upper ornate curved swallowtail roof ridge (燕尾脊)
+        ctx.fillStyle = '#C4533E';
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.28, baseY - h * 0.19);
+        ctx.quadraticCurveTo(cx, baseY - h * 0.27, cx + w * 0.28, baseY - h * 0.19);
+        ctx.lineTo(cx + w * 0.23, baseY - h * 0.14);
+        ctx.quadraticCurveTo(cx, baseY - h * 0.17, cx - w * 0.23, baseY - h * 0.14);
+        ctx.closePath();
+        ctx.fill();
+
+        // Golden swallowtail ridge outline & turquoise ceramic (剪黏) accents
+        ctx.strokeStyle = '#D4A857';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(cx - w * 0.30, baseY - h * 0.205);
+        ctx.quadraticCurveTo(cx, baseY - h * 0.175, cx + w * 0.30, baseY - h * 0.205);
+        ctx.stroke();
+
+        // Turquoise & gold ornamental ridge motifs
+        ctx.fillStyle = '#4B9091';
+        ctx.beginPath();
+        ctx.arc(cx, baseY - h * 0.195, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#D9B15F';
+        ctx.beginPath();
+        ctx.arc(cx - 18, baseY - h * 0.19, 3.5, 0, Math.PI * 2);
+        ctx.arc(cx + 18, baseY - h * 0.19, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hanging red lanterns row
+        for (let i = -3; i <= 3; i++) {
+          ctx.fillStyle = 'rgba(186, 44, 40, 0.85)';
+          ctx.beginPath();
+          ctx.ellipse(cx + i * 16, baseY - h * 0.085, 4.2, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Soft paper feather at bottom
+        const fade = ctx.createLinearGradient(0, baseY - 22, 0, baseY + 26);
+        fade.addColorStop(0, 'rgba(246, 242, 234, 0)');
+        fade.addColorStop(0.7, 'rgba(246, 242, 234, 0.92)');
+        fade.addColorStop(1, 'rgba(246, 242, 234, 1)');
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, baseY - 22, w, 52);
+      }
+
+      // ACT 3 (25-35s): Pacific Ocean & Guishan Island (龜山島) + Animated Waves
+      drawAct3GuishanOcean(ctx, w, h, t) {
+        this.drawPaperBase(ctx, w, h);
+
+        const horizonY = h * 0.50;
+
+        // Soft sky wash
+        const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+        sky.addColorStop(0, '#F5F1E9');
+        sky.addColorStop(0.35, '#D4E4EE');
+        sky.addColorStop(1, '#E6EEF2');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, horizonY);
+
+        // Distinct, stable silhouette of Guishan Island (龜山島: turtle head on right, long gentle slope on left)
+        ctx.save();
+        const islandGrad = ctx.createLinearGradient(0, horizonY - h * 0.12, 0, horizonY);
+        islandGrad.addColorStop(0, '#6E8891');
+        islandGrad.addColorStop(1, '#8CA4AC');
+        ctx.fillStyle = islandGrad;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.16, horizonY);
+        ctx.quadraticCurveTo(w * 0.34, horizonY - h * 0.045, w * 0.48, horizonY - h * 0.095); // main peak
+        ctx.quadraticCurveTo(w * 0.59, horizonY - h * 0.105, w * 0.67, horizonY - h * 0.055); // neck dip
+        ctx.quadraticCurveTo(w * 0.75, horizonY - h * 0.072, w * 0.83, horizonY - h * 0.042); // turtle head
+        ctx.lineTo(w * 0.86, horizonY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Pacific Ocean watercolor wash
+        const sea = ctx.createLinearGradient(0, horizonY, 0, h);
+        sea.addColorStop(0, '#62879D');
+        sea.addColorStop(0.52, '#7DA0B2');
+        sea.addColorStop(0.84, '#C8D3D6');
+        sea.addColorStop(1, '#EDE6D8');
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, horizonY, w, h - horizonY);
+
+        // Gently rolling white ocean waves
+        for (let row = 0; row < 4; row++) {
+          const wy = horizonY + h * (0.14 + row * 0.085) + Math.sin(t * 0.9 + row) * 4;
+          const alpha = 0.28 + row * 0.11;
+          ctx.strokeStyle = `rgba(252, 250, 246, ${alpha})`;
+          ctx.lineWidth = 2.5 + row * 1.4;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 18) {
+            const y = wy + Math.sin(x * 0.018 + t * 1.3 + row * 1.5) * (2.5 + row);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // ACT 4 (35-40s): Warm Xuan Paper + Ink-Wash Mountain Mist at Bottom
+      drawAct4ColophonBg(ctx, w, h, t) {
+        this.drawPaperBase(ctx, w, h);
+
+        // Soft ink-wash mountain layers at bottom
+        ctx.save();
+        ctx.fillStyle = 'rgba(182, 180, 174, 0.28)';
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.80);
+        ctx.quadraticCurveTo(w * 0.28, h * 0.72, w * 0.55, h * 0.78);
+        ctx.quadraticCurveTo(w * 0.82, h * 0.73, w, h * 0.77);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(155, 152, 146, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.86);
+        ctx.quadraticCurveTo(w * 0.36, h * 0.79, w * 0.68, h * 0.85);
+        ctx.quadraticCurveTo(w * 0.88, h * 0.81, w, h * 0.84);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // FOREGROUND LIVE OVERLAYS (Works over BOTH procedural art AND real photos!)
+      drawForegroundOverlays(ctx, w, h, elapsedSec) {
+        ctx.clearRect(0, 0, w, h);
+
+        // 0–15s: Diagonal golden sunlight shafts + floating dust motes (Prologue & Act 1)
+        if (elapsedSec < 15.2) {
+          const alpha = elapsedSec < 1.5 ? elapsedSec / 1.5 : (elapsedSec > 13.5 ? Math.max(0, (15.2 - elapsedSec) / 1.7) : 1);
+          const shift = Math.sin(elapsedSec * 0.45) * 18;
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.32;
+          const grad = ctx.createLinearGradient(0, 0, w * 0.85, h * 0.72);
+          grad.addColorStop(0, 'rgba(255, 240, 198, 0.62)');
+          grad.addColorStop(0.55, 'rgba(255, 232, 180, 0.16)');
+          grad.addColorStop(1, 'rgba(255, 240, 198, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(w * 0.56 + shift, 0);
+          ctx.lineTo(w * 0.96 + shift, h * 0.76);
+          ctx.lineTo(w * 0.10 + shift * 0.5, h * 0.82);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          // Drifting golden dust motes
+          ctx.save();
+          this.motes.forEach(m => {
+            m.x = (m.x + m.vx + 1) % 1;
+            m.y = (m.y + m.vy + 1) % 1;
+            ctx.beginPath();
+            ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(216, 189, 134, ${m.a * alpha})`;
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+
+        // 15–25s: 3-4 graceful birds gliding naturally across the upper sky (Act 2)
+        if (elapsedSec >= 15 && elapsedSec < 25.2) {
+          const tLocal = elapsedSec - 15;
+          const fade = tLocal < 1.0 ? tLocal : (tLocal > 8.5 ? Math.max(0, (10.2 - tLocal) / 1.7) : 1);
+          ctx.save();
+          ctx.strokeStyle = `rgba(52, 48, 44, ${0.56 * fade})`;
+          ctx.lineWidth = 1.4;
+          ctx.lineCap = 'round';
+          this.birds.forEach(b => {
+            b.x += b.vx;
+            const bx = b.x * w;
+            const by = (b.y + Math.sin(elapsedSec * 1.3 + b.phase) * 0.012) * h;
+            const flap = Math.sin(elapsedSec * 5.0 + b.phase) * 4.2 * b.s;
+            const span = 8.5 * b.s;
+            ctx.beginPath();
+            ctx.moveTo(bx - span, by - flap);
+            ctx.quadraticCurveTo(bx - span * 0.45, by - 2.4 * b.s, bx, by);
+            ctx.quadraticCurveTo(bx + span * 0.45, by - 2.4 * b.s, bx + span, by - flap);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // 25–35s: Swaying golden coastal reeds (芒草) in foreground + sea light shimmer (Act 3)
+        if (elapsedSec >= 25 && elapsedSec < 35.2) {
+          const tLocal = elapsedSec - 25;
+          const fade = tLocal < 1.2 ? tLocal / 1.2 : (tLocal > 8.6 ? Math.max(0, (10.2 - tLocal) / 1.6) : 1);
+
+          // Sea shimmer
+          ctx.save();
+          for (let i = 0; i < 14; i++) {
+            const sx = (i * 71 + elapsedSec * 12) % w;
+            const sy = h * (0.56 + (i % 5) * 0.05);
+            const len = 12 + (i % 4) * 6;
+            const pulse = 0.25 + 0.55 * Math.abs(Math.sin(elapsedSec * 1.5 + i));
+            ctx.strokeStyle = `rgba(255, 250, 240, ${0.34 * pulse * fade})`;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(sx + len, sy);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Swaying golden coastal reeds at bottom foreground
+          ctx.save();
+          ctx.globalAlpha = 0.78 * fade;
+          this.reeds.forEach(rd => {
+            const bx = rd.x * w;
+            const by = h + 6;
+            const sway = Math.sin(elapsedSec * 1.45 + rd.phase) * 14 + rd.lean * w;
+            const tx = bx + sway;
+            const ty = h * (1 - rd.h);
+
+            // Stalk
+            ctx.strokeStyle = 'rgba(154, 134, 96, 0.75)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(bx, by);
+            ctx.quadraticCurveTo(bx + sway * 0.4, (by + ty) * 0.5, tx, ty);
+            ctx.stroke();
+
+            // Feathery golden plume
+            ctx.fillStyle = 'rgba(208, 184, 136, 0.72)';
+            ctx.beginPath();
+            ctx.ellipse(tx + sway * 0.12, ty + 6, 4.5, 14, sway * 0.015, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+      }
+
+      renderFrame(elapsedSec, activeActIdx) {
+        const ctx = this.baseCtx;
+        if (activeActIdx === 0) {
+          this.drawPrologue(ctx, this.w, this.h, elapsedSec);
+        } else if (activeActIdx === 1) {
+          if (!realAssetsLoaded.act1) this.drawAct1ZenBuilding(ctx, this.w, this.h, elapsedSec);
+          else this.drawPaperBase(ctx, this.w, this.h);
+        } else if (activeActIdx === 2) {
+          if (!realAssetsLoaded.act2) this.drawAct2TaiwaneseTemple(ctx, this.w, this.h, elapsedSec);
+          else this.drawPaperBase(ctx, this.w, this.h);
+        } else if (activeActIdx === 3) {
+          if (!realAssetsLoaded.act3) this.drawAct3GuishanOcean(ctx, this.w, this.h, elapsedSec);
+          else this.drawPaperBase(ctx, this.w, this.h);
+        } else {
+          this.drawAct4ColophonBg(ctx, this.w, this.h, elapsedSec);
+        }
+
+        this.drawForegroundOverlays(this.fgCtx, this.w, this.h, elapsedSec);
+      }
+
+      // Render static watercolor illustrations for Journal cards
+      renderJournalCards() {
+        const c1 = document.getElementById('journal-canvas-1');
+        const c2 = document.getElementById('journal-canvas-2');
+        const c3 = document.getElementById('journal-canvas-3');
+        [
+          { c: c1, fn: (ctx, w, h) => this.drawAct1ZenBuilding(ctx, w, h, 6) },
+          { c: c2, fn: (ctx, w, h) => this.drawAct2TaiwaneseTemple(ctx, w, h, 18) },
+          { c: c3, fn: (ctx, w, h) => this.drawAct3GuishanOcean(ctx, w, h, 28) }
+        ].forEach(item => {
+          if (!item.c) return;
+          const rect = item.c.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = rect.width || 320;
+          const h = rect.height || 240;
+          item.c.width = w * dpr;
+          item.c.height = h * dpr;
+          const ctx = item.c.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          item.fn(ctx, w, h);
+        });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. ORIGINAL 40-SECOND WEB AUDIO API SOUNDSCAPE
+    // -------------------------------------------------------------------------
+    class ZenAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.isMuted = false;
+        this.nodes = [];
+        this.customAudio = document.getElementById('custom-audio-el');
+        this.useCustom = false;
+      }
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.isMuted ? 0 : 0.85;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      }
+
+      setMuted(muted) {
+        this.isMuted = muted;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.85, this.ctx.currentTime, 0.08);
+        }
+        if (this.customAudio) this.customAudio.muted = muted;
+      }
+
+      stopAll() {
+        this.nodes.forEach(n => {
+          try { n.stop(); } catch (e) {}
+          try { n.disconnect(); } catch (e) {}
+        });
+        this.nodes = [];
+        if (this.customAudio) {
+          this.customAudio.pause();
+          this.customAudio.currentTime = 0;
+        }
+      }
+
+      pause() {
+        if (this.useCustom && this.customAudio) this.customAudio.pause();
+        else if (this.ctx && this.ctx.state === 'running') this.ctx.suspend();
+      }
+
+      resume() {
+        if (this.useCustom && this.customAudio) this.customAudio.play().catch(() => {});
+        else if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+
+      start40sScore() {
+        this.stopAll();
+        if (this.useCustom && this.customAudio.src) {
+          this.customAudio.currentTime = 0;
+          this.customAudio.muted = this.isMuted;
+          this.customAudio.play().catch(() => {});
+          return;
+        }
+
+        try {
+          this.ensureCtx();
+          const now = this.ctx.currentTime + 0.05;
+
+          // Lush warm reverb delay bus
+          const dL = this.ctx.createDelay();
+          const dR = this.ctx.createDelay();
+          dL.delayTime.value = 0.36;
+          dR.delayTime.value = 0.50;
+          const fb = this.ctx.createGain();
+          fb.gain.value = 0.34;
+          const lpWet = this.ctx.createBiquadFilter();
+          lpWet.type = 'lowpass';
+          lpWet.frequency.value = 1500;
+          dL.connect(lpWet);
+          lpWet.connect(fb);
+          fb.connect(dR);
+          dR.connect(this.masterGain);
+          dL.connect(this.masterGain);
+
+          // 1. Warm Low Singing-Bowl Drone (D3 146.83Hz & A3 220Hz)
+          [146.83, 220.0].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(idx === 0 ? 0.044 : 0.024, now + 3.5);
+            g.gain.setValueAtTime(idx === 0 ? 0.044 : 0.024, now + 34.0);
+            g.gain.linearRampToValueAtTime(0.0001, now + 39.6);
+            osc.connect(g);
+            g.connect(this.masterGain);
+            osc.start(now);
+            osc.stop(now + 40.0);
+            this.nodes.push(osc);
+          });
+
+          // 2. Soft Felt-Piano Pentatonic Notes (D Major Pentatonic)
+          const notes = [
+            { t: 0.6,  f: 293.66, d: 4.2, v: 0.11 }, // D4
+            { t: 3.2,  f: 369.99, d: 4.0, v: 0.09 }, // F#4
+            { t: 5.5,  f: 440.00, d: 4.8, v: 0.10 }, // A4 (Act 1)
+            { t: 9.2,  f: 587.33, d: 5.2, v: 0.11 }, // D5
+            { t: 12.2, f: 493.88, d: 4.5, v: 0.09 }, // B4
+            { t: 15.8, f: 369.99, d: 5.0, v: 0.10 }, // F#4 (Act 2)
+            { t: 19.2, f: 440.00, d: 4.8, v: 0.09 }, // A4
+            { t: 22.8, f: 329.63, d: 4.8, v: 0.09 }, // E4
+            { t: 26.2, f: 587.33, d: 5.8, v: 0.11 }, // D5 (Act 3)
+            { t: 30.0, f: 440.00, d: 5.2, v: 0.08 }, // A4
+            { t: 35.2, f: 293.66, d: 4.8, v: 0.10 }  // D4 (Act 4)
+          ];
+
+          notes.forEach(n => {
+            const osc1 = this.ctx.createOscillator();
+            const osc2 = this.ctx.createOscillator();
+            const lp = this.ctx.createBiquadFilter();
+            const env = this.ctx.createGain();
+            osc1.type = 'sine';
+            osc2.type = 'triangle';
+            osc1.frequency.value = n.f;
+            osc2.frequency.value = n.f * 2;
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(1050, now + n.t);
+            lp.frequency.exponentialRampToValueAtTime(340, now + n.t + n.d);
+            env.gain.setValueAtTime(0.0001, now + n.t);
+            env.gain.linearRampToValueAtTime(n.v, now + n.t + 0.14);
+            env.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+            const og = this.ctx.createGain();
+            og.gain.value = 0.15;
+            osc1.connect(lp);
+            osc2.connect(og);
+            og.connect(lp);
+            lp.connect(env);
+            env.connect(this.masterGain);
+            env.connect(dL);
+
+            osc1.start(now + n.t);
+            osc2.start(now + n.t);
+            osc1.stop(now + n.t + n.d + 0.1);
+            osc2.stop(now + n.t + n.d + 0.1);
+            this.nodes.push(osc1, osc2);
+          });
+
+          // 3. Gentle Distant Temple Bell Resonance around 16s
+          [528, 1058, 1590].forEach((freq, i) => {
+            const bell = this.ctx.createOscillator();
+            const bg = this.ctx.createGain();
+            bell.type = 'sine';
+            bell.frequency.value = freq;
+            const st = now + 16.0;
+            bg.gain.setValueAtTime(0.0001, st);
+            bg.gain.linearRampToValueAtTime(0.036 / (i + 1), st + 0.04);
+            bg.gain.exponentialRampToValueAtTime(0.0001, st + 5.6);
+            bell.connect(bg);
+            bg.connect(this.masterGain);
+            bell.start(st);
+            bell.stop(st + 5.8);
+            this.nodes.push(bell);
+          });
+
+          // 4. Filtered Pink-Noise Ocean Waves (Fade in at 23s, recede gracefully by 39s)
+          const bufLen = this.ctx.sampleRate * 4;
+          const noiseBuf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+          for (let i = 0; i < bufLen; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            data[i] = (b0+b1+b2+b3+b4+b5+b6 + w * 0.5362) * 0.04;
+            b6 = w * 0.115926;
+          }
+
+          const ocean = this.ctx.createBufferSource();
+          ocean.buffer = noiseBuf;
+          ocean.loop = true;
+          const oFilter = this.ctx.createBiquadFilter();
+          oFilter.type = 'lowpass';
+          oFilter.frequency.value = 340;
+
+          const lfo = this.ctx.createOscillator();
+          const lfoG = this.ctx.createGain();
+          lfo.frequency.value = 0.16;
+          lfoG.gain.value = 175;
+          lfo.connect(lfoG);
+          lfoG.connect(oFilter.frequency);
+
+          const oGain = this.ctx.createGain();
+          oGain.gain.setValueAtTime(0.0001, now + 23.0);
+          oGain.gain.linearRampToValueAtTime(0.24, now + 27.5);
+          oGain.gain.setValueAtTime(0.24, now + 34.0);
+          oGain.gain.linearRampToValueAtTime(0.0001, now + 39.0);
+
+          ocean.connect(oFilter);
+          oFilter.connect(oGain);
+          oGain.connect(this.masterGain);
+
+          ocean.start(now + 22.8);
+          lfo.start(now + 22.8);
+          ocean.stop(now + 39.5);
+          lfo.stop(now + 39.5);
+          this.nodes.push(ocean, lfo);
+        } catch (err) {
+          console.warn('Audio init skipped:', err);
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. TIMELINE & INTERACTION CONTROLLER
+    // -------------------------------------------------------------------------
+    const audioEngine = new ZenAudioEngine();
+    let artEngine = null;
+    let isPlaying = false;
+    let elapsed = 0;
+    let lastTs = null;
+    let currentActIdx = -1;
+    let rafId = null;
+
+    const elGate = document.getElementById('opening-gate');
+    const elTopHud = document.getElementById('top-hud');
+    const elProgressWrap = document.getElementById('bottom-progress-wrap');
+    const elProgressBar = document.getElementById('progress-bar');
+    const elLightVeil = document.getElementById('light-leak-veil');
+    const elAct3Text = document.getElementById('act-3-text');
+    const elEndActions = document.getElementById('end-actions');
+    const elJournal = document.getElementById('journal-view');
+    const iconPause = document.getElementById('icon-pause');
+    const iconPlay = document.getElementById('icon-play');
+    const iconVolOn = document.getElementById('icon-vol-on');
+    const iconVolOff = document.getElementById('icon-vol-off');
+
+    function triggerLightLeakDissolve() {
+      elLightVeil.style.opacity = '0.58';
+      setTimeout(() => { elLightVeil.style.opacity = '0'; }, 420);
+    }
+
+    function activateAct(idx) {
+      if (idx === currentActIdx) return;
+      if (currentActIdx !== -1) triggerLightLeakDissolve();
+      currentActIdx = idx;
+
+      ACTS.forEach((a, i) => {
+        const el = document.getElementById(a.id);
+        if (i === idx) {
+          el.classList.add('active');
+          const img = el.querySelector('img');
+          if (img && i >= 1 && i <= 3) {
+            img.classList.remove('ken-burns-active');
+            void img.offsetWidth;
+            img.classList.add('ken-burns-active');
+          }
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      if (idx === 2 && artEngine) artEngine.resetBirds();
+    }
+
+    function tick(ts) {
+      if (!isPlaying) return;
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min((ts - lastTs) / 1000, 0.1);
+      lastTs = ts;
+      elapsed += dt;
+
+      if (elapsed >= DURATION) {
+        elapsed = DURATION;
+        isPlaying = false;
+        updatePlayUI();
+        elEndActions.classList.remove('opacity-0', 'pointer-events-none');
+      }
+
+      const idx = ACTS.findIndex(a => elapsed >= a.start && elapsed < a.end);
+      if (idx !== -1) activateAct(idx);
+
+      // Act 3: Text fades out at 32.5s for 2.5s of pure ocean contemplation
+      if (elapsed >= 32.5 && elapsed < 35.2) {
+        elAct3Text.classList.add('contemplation-hide');
+      } else {
+        elAct3Text.classList.remove('contemplation-hide');
+      }
+
+      elProgressBar.style.width = `${(elapsed / DURATION) * 100}%`;
+      if (artEngine) artEngine.renderFrame(elapsed, Math.max(0, currentActIdx));
+
+      if (isPlaying) rafId = requestAnimationFrame(tick);
+    }
+
+    function updatePlayUI() {
+      iconPause.classList.toggle('hidden', !isPlaying);
+      iconPlay.classList.toggle('hidden', isPlaying);
+    }
+
+    function startFilm() {
+      elJournal.classList.remove('visible');
+      elGate.style.opacity = '0';
+      elGate.style.pointerEvents = 'none';
+      setTimeout(() => { elGate.style.display = 'none'; }, 1000);
+
+      elTopHud.classList.remove('opacity-0', 'pointer-events-none');
+      elProgressWrap.classList.remove('opacity-0');
+      elEndActions.classList.add('opacity-0', 'pointer-events-none');
+      elAct3Text.classList.remove('contemplation-hide');
+
+      cancelAnimationFrame(rafId);
+      elapsed = 0;
+      currentActIdx = -1;
+      lastTs = null;
+      isPlaying = true;
+      updatePlayUI();
+
+      activateAct(0);
+      audioEngine.start40sScore();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function togglePlay() {
+      if (elapsed >= DURATION) { startFilm(); return; }
+      isPlaying = !isPlaying;
+      updatePlayUI();
+      if (isPlaying) {
+        lastTs = null;
+        audioEngine.resume();
+        rafId = requestAnimationFrame(tick);
+      } else {
+        audioEngine.pause();
+        cancelAnimationFrame(rafId);
+      }
+    }
+
+    function openJournal() {
+      isPlaying = false;
+      updatePlayUI();
+      cancelAnimationFrame(rafId);
+      audioEngine.pause();
+
+      elGate.style.opacity = '0';
+      elGate.style.pointerEvents = 'none';
+      setTimeout(() => { elGate.style.display = 'none'; }, 600);
+
+      elJournal.scrollTop = 0;
+      elJournal.classList.add('visible');
+      if (artEngine) artEngine.renderJournalCards();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. INITIALIZATION
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      artEngine = new WatercolorArtEngine(
+        document.getElementById('watercolor-base-canvas'),
+        document.getElementById('atmosphere-fg-canvas')
+      );
+      window.addEventListener('resize', () => {
+        artEngine.resize();
+        artEngine.renderJournalCards();
+      });
+
+      tryAutoLoadLocalAssets();
+      artEngine.renderFrame(0, 0);
+
+      // Controls
+      document.getElementById('btn-start-film').addEventListener('click', startFilm);
+      document.getElementById('btn-gate-journal').addEventListener('click', openJournal);
+      document.getElementById('btn-play-pause').addEventListener('click', togglePlay);
+      document.getElementById('btn-hud-replay').addEventListener('click', startFilm);
+      document.getElementById('btn-hud-journal').addEventListener('click', openJournal);
+      document.getElementById('btn-end-journal').addEventListener('click', openJournal);
+      document.getElementById('btn-end-replay').addEventListener('click', startFilm);
+      document.getElementById('btn-journal-to-film').addEventListener('click', startFilm);
+      document.getElementById('btn-footer-replay').addEventListener('click', startFilm);
+
+      document.getElementById('btn-mute').addEventListener('click', () => {
+        const m = !audioEngine.isMuted;
+        audioEngine.setMuted(m);
+        iconVolOn.classList.toggle('hidden', m);
+        iconVolOff.classList.toggle('hidden', !m);
+      });
+
+      // Slide-up Asset Panel
+      const modal = document.getElementById('asset-modal');
+      document.getElementById('btn-open-assets').addEventListener('click', () => {
+        modal.classList.remove('opacity-0', 'pointer-events-none');
+        modal.classList.add('open');
+      });
+      const closeModal = () => {
+        modal.classList.remove('open');
+        modal.classList.add('opacity-0', 'pointer-events-none');
+      };
+      document.getElementById('btn-close-assets').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      // File Upload Listeners
+      [
+        { id: 'upload-logo', key: 'logo' },
+        { id: 'upload-act1', key: 'act1' },
+        { id: 'upload-act2', key: 'act2' },
+        { id: 'upload-act3', key: 'act3' }
+      ].forEach(item => {
+        document.getElementById(item.id).addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          setRealImage(item.key, URL.createObjectURL(f));
+        });
+      });
+
+      document.getElementById('upload-audio').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        audioEngine.customAudio.src = URL.createObjectURL(f);
+        audioEngine.useCustom = true;
+        document.getElementById('audio-status').textContent = `目前音軌：已載入自訂配樂（${f.name}）`;
+      });
+
+      // Journal Scroll Fade-In
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in-view'); });
+      }, { root: elJournal, threshold: 0.12 });
+      document.querySelectorAll('.scroll-fade').forEach(el => io.observe(el));
+    });
+  </script>
+</body>
+</html>
